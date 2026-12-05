@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Three-week subscription operation",
+    "description": "Two cohorts, stock arrivals, partial service, a pause and cancellation. Earliest deadline wins when resources compete.",
+    "input": {
+      "startDate": "2027-01-04",
+      "days": 21,
+      "dailyCapacity": 18,
+      "budgetCents": 90000,
+      "products": [
+        {
+          "id": "coffee",
+          "initial": 70,
+          "unitCostCents": 450
+        },
+        {
+          "id": "tea",
+          "initial": 40,
+          "unitCostCents": 220
+        }
+      ],
+      "receipts": [
+        {
+          "day": 7,
+          "product": "coffee",
+          "quantity": 40
+        },
+        {
+          "day": 14,
+          "product": "tea",
+          "quantity": 30
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "weekly-coffee",
+          "households": 20,
+          "startDay": 0,
+          "everyDays": 7,
+          "windowDays": 3,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "deliveryFeeCents": 100,
+          "kit": {
+            "coffee": 1
+          },
+          "pauses": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "mixed-box",
+          "households": 12,
+          "startDay": 2,
+          "everyDays": 5,
+          "windowDays": 2,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "deliveryFeeCents": 120,
+          "kit": {
+            "coffee": 1,
+            "tea": 2
+          },
+          "cancelDay": 17
+        }
+      ]
+    }
+  },
+  {
+    "name": "Budget-constrained operation",
+    "description": "A strict cents budget limits households; shortfalls remain visible.",
+    "input": {
+      "startDate": "2027-01-04",
+      "days": 21,
+      "dailyCapacity": 18,
+      "budgetCents": 14000,
+      "products": [
+        {
+          "id": "coffee",
+          "initial": 70,
+          "unitCostCents": 450
+        },
+        {
+          "id": "tea",
+          "initial": 40,
+          "unitCostCents": 220
+        }
+      ],
+      "receipts": [
+        {
+          "day": 7,
+          "product": "coffee",
+          "quantity": 40
+        },
+        {
+          "day": 14,
+          "product": "tea",
+          "quantity": 30
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "weekly-coffee",
+          "households": 20,
+          "startDay": 0,
+          "everyDays": 7,
+          "windowDays": 3,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "deliveryFeeCents": 100,
+          "kit": {
+            "coffee": 1
+          },
+          "pauses": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "mixed-box",
+          "households": 12,
+          "startDay": 2,
+          "everyDays": 5,
+          "windowDays": 2,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "deliveryFeeCents": 120,
+          "kit": {
+            "coffee": 1,
+            "tea": 2
+          },
+          "cancelDay": 17
+        }
+      ]
+    }
+  },
+  {
+    "name": "Horizon ends before the window",
+    "description": "The final order remains pending rather than being silently expired.",
+    "input": {
+      "startDate": "2027-01-04",
+      "days": 7,
+      "dailyCapacity": 18,
+      "budgetCents": 90000,
+      "products": [
+        {
+          "id": "coffee",
+          "initial": 70,
+          "unitCostCents": 450
+        },
+        {
+          "id": "tea",
+          "initial": 40,
+          "unitCostCents": 220
+        }
+      ],
+      "receipts": [],
+      "cohorts": [
+        {
+          "id": "weekly-coffee",
+          "households": 20,
+          "startDay": 6,
+          "everyDays": 7,
+          "windowDays": 3,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "deliveryFeeCents": 100,
+          "kit": {
+            "coffee": 1
+          },
+          "pauses": []
+        }
+      ]
+    }
+  }
+]
